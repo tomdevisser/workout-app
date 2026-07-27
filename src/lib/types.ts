@@ -33,6 +33,7 @@ export interface ExerciseDef {
   startWeight?: number;
   category: ExerciseCategory;
   tip: string;
+  gif?: string;
 }
 
 export interface WorkoutTemplate {

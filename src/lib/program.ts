@@ -18,6 +18,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 90,
         category: "squat",
         tip: "Houd de borst omhoog, knieën in lijn met de tenen, zak diep.",
+        gif: "/exercise-gifs/Dumbbell-Goblet-Squat.gif",
       },
       {
         id: "a-db-bench-press",
@@ -30,6 +31,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 120,
         category: "horizontal-press",
         tip: "Schouderbladen samen, voeten stevig op de grond.",
+        gif: "/exercise-gifs/Dumbbell-Press.gif",
       },
       {
         id: "a-db-shoulder-press",
@@ -42,6 +44,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 90,
         category: "vertical-press",
         tip: "Core aangespannen, druk recht omhoog zonder hol te rug.",
+        gif: "/exercise-gifs/Dumbbell-Shoulder-Press.gif",
       },
       {
         id: "a-bent-over-row",
@@ -54,6 +57,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 90,
         category: "row",
         tip: "Rug recht, trek de ellebogen naar achteren langs het lichaam.",
+        gif: "/exercise-gifs/Bent-Over-Dumbbell-Row.gif",
       },
       {
         id: "a-rdl",
@@ -66,6 +70,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 120,
         category: "hinge",
         tip: "Lichte knikbuiging, zak met een rechte rug, voel de hamstrings.",
+        gif: "/exercise-gifs/Dumbbell-Romanian-Deadlift.gif",
       },
       {
         id: "a-plank",
@@ -78,6 +83,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 45,
         category: "core",
         tip: "Rechte lijn van hoofd tot hielen, buik aangespannen.",
+        gif: "/exercise-gifs/plank.gif",
       },
     ],
   },
@@ -97,6 +103,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         perSide: true,
         category: "lunge",
         tip: "Knie boven de enkel, romp rechtop, gecontroleerd zakken.",
+        gif: "/exercise-gifs/Dumbbell-Lunge.gif",
       },
       {
         id: "b-lat-pulldown",
@@ -109,6 +116,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 90,
         category: "pulldown",
         tip: "Trek met de ellebogen naar beneden, borst vooruit.",
+        gif: "/exercise-gifs/Lat-Pulldown.gif",
       },
       {
         id: "b-incline-press",
@@ -121,6 +129,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 120,
         category: "horizontal-press",
         tip: "Bank op ~30°, schouderbladen samen, gecontroleerde beweging.",
+        gif: "/exercise-gifs/Incline-Dumbbell-Press.gif",
       },
       {
         id: "b-lateral-raise",
@@ -133,6 +142,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 60,
         category: "lateral-raise",
         tip: "Lichte buiging in de ellebogen, til tot schouderhoogte, geen zwaai.",
+        gif: "/exercise-gifs/Dumbbell-Lateral-Raise.gif",
       },
       {
         id: "b-bicep-curl",
@@ -145,6 +155,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 60,
         category: "curl",
         tip: "Ellebogen dicht bij het lichaam, geen momentum gebruiken.",
+        gif: "/exercise-gifs/Dumbbell-Bicep-Curl.gif",
       },
       {
         id: "b-tricep-extension",
@@ -157,6 +168,7 @@ const TOM_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 60,
         category: "triceps",
         tip: "Ellebogen dicht bij het hoofd, alleen de onderarm beweegt.",
+        gif: "/exercise-gifs/Dumbbell-Triceps-Extension.gif",
       },
     ],
   },
@@ -219,6 +231,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         startWeight: 8,
         category: "squat",
         tip: "Houd de borst omhoog, zak tussen de benen door.",
+        gif: "/exercise-gifs/Dumbbell-Goblet-Squat.gif",
       },
       {
         id: "ayse-a-bulgarian-split-squat",
@@ -233,6 +246,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         startWeight: 4,
         category: "lunge",
         tip: "Achterste voet op de bank, zak recht naar beneden.",
+        gif: "/exercise-gifs/Bodyweight-Bulgarian-Split-Squat.gif",
       },
       {
         id: "ayse-a-rdl",
@@ -246,6 +260,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         startWeight: 4,
         category: "hinge",
         tip: "Lichte knikbuiging, zak met een rechte rug.",
+        gif: "/exercise-gifs/Dumbbell-Romanian-Deadlift.gif",
       },
       {
         id: "ayse-a-hip-thrust",
@@ -259,6 +274,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         startWeight: 10,
         category: "hip-thrust",
         tip: "Kin naar de borst, duw door de hielen, knijp de billen samen boven.",
+        gif: "/exercise-gifs/bodyweight-hip-thrust.gif",
       },
     ],
   },
@@ -278,6 +294,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         startWeight: 15,
         category: "pulldown",
         tip: "Trek met de ellebogen naar beneden, borst vooruit.",
+        gif: "/exercise-gifs/Lat-Pulldown.gif",
       },
       {
         id: "ayse-b-low-row",
@@ -304,6 +321,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         startWeight: 5,
         category: "chest-fly",
         tip: "Lichte buiging in de ellebogen, beweeg gecontroleerd naar elkaar toe.",
+        gif: "/exercise-gifs/Pec-Fly-Chest.gif",
       },
       {
         id: "ayse-b-shoulder-press",
@@ -342,6 +360,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         restSeconds: 45,
         category: "core",
         tip: "Rechte lijn van hoofd tot hielen, buik aangespannen.",
+        gif: "/exercise-gifs/plank.gif",
       },
       {
         id: "ayse-b-side-bend-standing",
@@ -396,6 +415,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         bodyweight: true,
         category: "core",
         tip: "Kin vrij van de borst, beweeg vanuit de buikspieren.",
+        gif: "/exercise-gifs/Crunch.gif",
       },
       {
         id: "ayse-b-leg-raises",
@@ -409,6 +429,7 @@ const AYSE_TEMPLATES: WorkoutTemplate[] = [
         bodyweight: true,
         category: "core",
         tip: "Onderrug tegen de grond, benen gecontroleerd laten zakken.",
+        gif: "/exercise-gifs/Lying-Leg-Raise.gif",
       },
     ],
   },

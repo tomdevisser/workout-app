@@ -15,10 +15,16 @@ import {
 import { ExerciseDef, ExerciseLog, SetLog, WorkoutId, WorkoutSession } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { RestTimer } from "@/components/rest-timer";
 import { ExerciseIllustration } from "@/components/exercise-illustration";
-import { Check, Lightbulb, Minus, Plus, Repeat, Trash2 } from "lucide-react";
+import { Check, Film, Lightbulb, Minus, Plus, Repeat, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function StartPicker() {
@@ -82,6 +88,7 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
   const router = useRouter();
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [viewingGif, setViewingGif] = useState<{ name: string; gif: string } | null>(null);
   const [timer, setTimer] = useState<{ exerciseName: string; seconds: number; key: number } | null>(
     null,
   );
@@ -206,18 +213,29 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
                 </div>
               </div>
               {def && (
-                <button
-                  onClick={() => toggleAlternative(ex, def)}
-                  className={cn(
-                    "flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px]",
-                    usingAlternative
-                      ? "border-primary bg-primary/10 text-primary"
-                      : "text-muted-foreground",
+                <div className="flex shrink-0 flex-col items-end gap-1">
+                  <button
+                    onClick={() => toggleAlternative(ex, def)}
+                    className={cn(
+                      "flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px]",
+                      usingAlternative
+                        ? "border-primary bg-primary/10 text-primary"
+                        : "text-muted-foreground",
+                    )}
+                  >
+                    <Repeat className="size-3" />
+                    {usingAlternative ? "Alternatief" : "Wissel"}
+                  </button>
+                  {def.gif && !usingAlternative && (
+                    <button
+                      onClick={() => setViewingGif({ name: def.name, gif: def.gif! })}
+                      className="flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] text-muted-foreground"
+                    >
+                      <Film className="size-3" />
+                      Uitvoering
+                    </button>
                   )}
-                >
-                  <Repeat className="size-3" />
-                  {usingAlternative ? "Alternatief" : "Wissel"}
-                </button>
+                </div>
               )}
             </div>
             {def?.tip && (
@@ -374,6 +392,22 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
           onCancel={() => setTimer(null)}
         />
       )}
+
+      <Dialog open={!!viewingGif} onOpenChange={(open) => !open && setViewingGif(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{viewingGif?.name}</DialogTitle>
+          </DialogHeader>
+          {viewingGif && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={viewingGif.gif}
+              alt={`Correcte uitvoering van ${viewingGif.name}`}
+              className="w-full rounded-lg"
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

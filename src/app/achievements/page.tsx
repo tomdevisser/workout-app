@@ -2,7 +2,12 @@
 
 import { useAppData } from "@/context/app-data";
 import { Card, CardContent } from "@/components/ui/card";
-import { bestMonthCount, bestWeekCount, getAchievements } from "@/lib/achievements";
+import {
+  bestMonthCount,
+  bestWeekCount,
+  daysSinceStart,
+  getAchievements,
+} from "@/lib/achievements";
 import { Lock, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,10 +22,17 @@ export default function AchievementsPage() {
     );
   }
 
-  const sessions = data.sessions;
+  const profile = data.settings.profile;
+  const sessions = data.sessions.filter((s) => (s.profileId ?? profile) === profile);
   const weekBest = bestWeekCount(sessions);
   const monthBest = bestMonthCount(sessions);
-  const achievements = getAchievements(sessions);
+  const trainingDays = daysSinceStart(sessions, data.settings.programStartDate);
+  const achievements = getAchievements(
+    sessions,
+    profile,
+    data.mealLogs,
+    data.settings.dailyGoals?.[profile],
+  );
   const unlockedCount = achievements.filter((a) => a.unlocked).length;
 
   return (
@@ -32,17 +44,23 @@ export default function AchievementsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-3 gap-2">
         <Card>
           <CardContent className="py-3 text-center">
-            <p className="text-3xl font-bold tabular-nums">{weekBest}</p>
-            <p className="text-xs text-muted-foreground">Beste week (workouts)</p>
+            <p className="text-2xl font-bold tabular-nums">{weekBest}</p>
+            <p className="text-[11px] text-muted-foreground">Beste week</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="py-3 text-center">
-            <p className="text-3xl font-bold tabular-nums">{monthBest}</p>
-            <p className="text-xs text-muted-foreground">Beste maand (workouts)</p>
+            <p className="text-2xl font-bold tabular-nums">{monthBest}</p>
+            <p className="text-[11px] text-muted-foreground">Beste maand</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="py-3 text-center">
+            <p className="text-2xl font-bold tabular-nums">{trainingDays}</p>
+            <p className="text-[11px] text-muted-foreground">Dagen actief</p>
           </CardContent>
         </Card>
       </div>

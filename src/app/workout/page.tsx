@@ -21,10 +21,21 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RestTimer } from "@/components/rest-timer";
 import { ExerciseIllustration } from "@/components/exercise-illustration";
-import { Check, Film, Lightbulb, Minus, Plus, Repeat, Trash2 } from "lucide-react";
+import {
+  Check,
+  Film,
+  Footprints,
+  Lightbulb,
+  Minus,
+  Plus,
+  Repeat,
+  Trash2,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function StartPicker() {
@@ -92,6 +103,10 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
   const [timer, setTimer] = useState<{ exerciseName: string; seconds: number; key: number } | null>(
     null,
   );
+  const [showCardioForm, setShowCardioForm] = useState(false);
+  const [cardioMinutes, setCardioMinutes] = useState("");
+  const [cardioKm, setCardioKm] = useState("");
+  const [cardioIncline, setCardioIncline] = useState("");
 
   const settings = data!.settings;
   const { done, total } = completedSetsCount(session);
@@ -153,6 +168,24 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
         .slice(0, -1)
         .map((s, i) => ({ ...s, setNumber: i + 1 })),
     }));
+  }
+
+  function saveCardio() {
+    const minutes = Number(cardioMinutes);
+    const distanceKm = Number(cardioKm);
+    if (!minutes || !distanceKm) return;
+    const inclinePercent = cardioIncline ? Number(cardioIncline) : undefined;
+    updateActiveSession({ ...session, cardio: { minutes, distanceKm, inclinePercent } });
+    setShowCardioForm(false);
+    setCardioMinutes("");
+    setCardioKm("");
+    setCardioIncline("");
+  }
+
+  function removeCardio() {
+    const next = { ...session };
+    delete next.cardio;
+    updateActiveSession(next);
   }
 
   function celebrate() {
@@ -343,6 +376,95 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
         </Card>
         );
       })}
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Footprints className="size-4 text-primary" /> Cardio (loopband)
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          {session.cardio ? (
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-muted-foreground">
+                {session.cardio.minutes} min &middot; {session.cardio.distanceKm} km
+                {session.cardio.inclinePercent
+                  ? ` · ${session.cardio.inclinePercent}% helling`
+                  : ""}
+              </p>
+              <button
+                onClick={removeCardio}
+                aria-label="Verwijder cardio"
+                className="text-muted-foreground hover:text-destructive"
+              >
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          ) : showCardioForm ? (
+            <>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor="cardio-min" className="text-xs">
+                    Tijd (min)
+                  </Label>
+                  <Input
+                    id="cardio-min"
+                    type="number"
+                    inputMode="decimal"
+                    value={cardioMinutes}
+                    onChange={(e) => setCardioMinutes(e.target.value)}
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor="cardio-km" className="text-xs">
+                    Afstand (km)
+                  </Label>
+                  <Input
+                    id="cardio-km"
+                    type="number"
+                    inputMode="decimal"
+                    value={cardioKm}
+                    onChange={(e) => setCardioKm(e.target.value)}
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor="cardio-incline" className="text-xs">
+                    Helling (%)
+                  </Label>
+                  <Input
+                    id="cardio-incline"
+                    type="number"
+                    inputMode="decimal"
+                    placeholder="optioneel"
+                    value={cardioIncline}
+                    onChange={(e) => setCardioIncline(e.target.value)}
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  className="flex-1"
+                  onClick={saveCardio}
+                  disabled={!cardioMinutes || !cardioKm}
+                >
+                  Opslaan
+                </Button>
+                <Button
+                  variant="secondary"
+                  className="flex-1"
+                  onClick={() => setShowCardioForm(false)}
+                >
+                  Annuleren
+                </Button>
+              </div>
+            </>
+          ) : (
+            <Button variant="secondary" onClick={() => setShowCardioForm(true)}>
+              <Plus className="size-4" /> Cardio toevoegen
+            </Button>
+          )}
+        </CardContent>
+      </Card>
 
       <div className="flex flex-col gap-2">
         {confirmFinish ? (

@@ -79,6 +79,26 @@ export function totalKgLifted(sessions: WorkoutSession[]): number {
   return Math.round(total);
 }
 
+export function totalCardioKm(sessions: WorkoutSession[]): number {
+  let total = 0;
+  for (const s of sessions) {
+    if (s.cardio) total += s.cardio.distanceKm;
+  }
+  return Math.round(total * 10) / 10;
+}
+
+export function maxSingleRunKm(sessions: WorkoutSession[]): number {
+  let max = 0;
+  for (const s of sessions) {
+    if (s.cardio && s.cardio.distanceKm > max) max = s.cardio.distanceKm;
+  }
+  return Math.round(max * 10) / 10;
+}
+
+export function cardioSessionCount(sessions: WorkoutSession[]): number {
+  return sessions.filter((s) => !!s.cardio).length;
+}
+
 export function flawlessWorkoutCount(sessions: WorkoutSession[]): number {
   let count = 0;
   for (const s of sessions) {
@@ -166,6 +186,9 @@ export function getAchievements(
   const kgTarget = profile === "ayse" ? 4000 : 10000;
   const loggingStreak = longestLoggingStreak(mealLogs);
   const macroHitDays = allMacroGoalsHitDays(mealLogs, goals);
+  const cardioKmTotal = totalCardioKm(sessions);
+  const cardioKmMax = maxSingleRunKm(sessions);
+  const cardioCount = cardioSessionCount(sessions);
 
   const defs: Omit<Achievement, "unlocked">[] = [
     { id: "week-4", title: "4 workouts in één week", progress: Math.min(weekBest, 4), target: 4 },
@@ -209,6 +232,24 @@ export function getAchievements(
       title: "5x alle macro's binnen 5% gehaald",
       progress: Math.min(macroHitDays, 5),
       target: 5,
+    },
+    {
+      id: "cardio-run-5",
+      title: "5 km hardlopen in één sessie",
+      progress: Math.min(cardioKmMax, 5),
+      target: 5,
+    },
+    {
+      id: "cardio-total-50",
+      title: "50 km totaal hardgelopen",
+      progress: Math.min(cardioKmTotal, 50),
+      target: 50,
+    },
+    {
+      id: "cardio-count-10",
+      title: "10x cardio gelogd",
+      progress: Math.min(cardioCount, 10),
+      target: 10,
     },
   ];
 

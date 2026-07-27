@@ -66,6 +66,12 @@ export interface ExerciseLog {
   sets: SetLog[];
 }
 
+export interface CardioLog {
+  minutes: number;
+  distanceKm: number;
+  inclinePercent?: number;
+}
+
 export interface WorkoutSession {
   id: string;
   profileId?: ProfileId;
@@ -73,6 +79,7 @@ export interface WorkoutSession {
   dateStart: string;
   dateEnd?: string;
   exercises: ExerciseLog[];
+  cardio?: CardioLog;
   notes?: string;
 }
 

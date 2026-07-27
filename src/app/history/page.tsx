@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AnalyticsView } from "@/components/analytics-view";
-import { Download, Upload } from "lucide-react";
+import { Download, Footprints, Upload } from "lucide-react";
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("nl-NL", {
@@ -29,6 +29,17 @@ function formatDate(iso: string) {
 function SessionDetail({ session }: { session: WorkoutSession }) {
   return (
     <div className="flex flex-col gap-4">
+      {session.cardio && (
+        <div>
+          <p className="flex items-center gap-1.5 text-sm font-medium">
+            <Footprints className="size-3.5 text-primary" /> Cardio (loopband)
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {session.cardio.minutes} min &middot; {session.cardio.distanceKm} km
+            {session.cardio.inclinePercent ? ` · ${session.cardio.inclinePercent}% helling` : ""}
+          </p>
+        </div>
+      )}
       {session.exercises.map((ex) => (
         <div key={ex.exerciseId}>
           <p className="text-sm font-medium">{ex.name}</p>

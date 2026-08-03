@@ -8,8 +8,10 @@ import { getExerciseDef, getProfileTemplates, getTemplate } from "@/lib/program"
 import {
   buildSessionFromTemplate,
   completedSetsCount,
+  exerciseVariantKey,
   getNextWorkoutId,
   getRestSeconds,
+  isUsingAlternative,
   repsRangeLabel,
 } from "@/lib/workout-logic";
 import { ExerciseDef, ExerciseLog, SetLog, WorkoutId, WorkoutSession } from "@/lib/types";
@@ -143,10 +145,18 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
   }
 
   function toggleAlternative(ex: ExerciseLog, def: ExerciseDef) {
-    const usingAlternative = ex.name === def.alternative;
+    const wasAlternative = isUsingAlternative(ex);
+    const nextAlternative = !wasAlternative;
+    const prefillWeight =
+      settings.lastUsedWeights[exerciseVariantKey(def.id, nextAlternative)] ?? null;
     patchExercise(ex.exerciseId, (e) => ({
       ...e,
-      name: usingAlternative ? def.name : def.alternative,
+      name: nextAlternative ? def.alternative : def.name,
+      usingAlternative: nextAlternative,
+      sets:
+        e.unit === "seconds" || e.bodyweight
+          ? e.sets
+          : e.sets.map((s) => ({ ...s, weight: prefillWeight })),
     }));
   }
 
@@ -232,7 +242,7 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
 
       {session.exercises.map((ex) => {
         const def = getExerciseDef(ex.exerciseId);
-        const usingAlternative = def ? ex.name === def.alternative : false;
+        const usingAlternative = isUsingAlternative(ex);
         const isBodyweight = ex.bodyweight;
         return (
         <Card key={ex.exerciseId}>
@@ -288,7 +298,8 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
               <span></span>
             </div>
             {ex.sets.map((set) => {
-              const lastWeight = settings.lastUsedWeights[ex.exerciseId];
+              const lastWeight =
+                settings.lastUsedWeights[exerciseVariantKey(ex.exerciseId, usingAlternative)];
               return (
                 <div
                   key={set.setNumber}

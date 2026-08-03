@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { WorkoutSession } from "@/lib/types";
-import { getExerciseDef } from "@/lib/program";
 import {
   countInCurrentMonth,
   currentStreakWeeks,
   exerciseWeightHistory,
-  listLoggedExerciseIds,
+  listLoggedVariantKeys,
+  variantKeyToLabel,
   workoutsPerWeek,
 } from "@/lib/analytics";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,8 +24,8 @@ function StatTile({ label, value }: { label: string; value: string | number }) {
 }
 
 export function AnalyticsView({ sessions }: { sessions: WorkoutSession[] }) {
-  const loggedExerciseIds = listLoggedExerciseIds(sessions);
-  const [selectedExercise, setSelectedExercise] = useState(loggedExerciseIds[0] ?? "");
+  const loggedVariantKeys = listLoggedVariantKeys(sessions);
+  const [selectedKey, setSelectedKey] = useState(loggedVariantKeys[0] ?? "");
 
   if (sessions.length === 0) {
     return (
@@ -38,9 +38,7 @@ export function AnalyticsView({ sessions }: { sessions: WorkoutSession[] }) {
   const weeks = workoutsPerWeek(sessions, 10);
   const thisWeek = weeks[weeks.length - 1]?.count ?? 0;
   const streak = currentStreakWeeks(sessions);
-  const weightHistory = selectedExercise
-    ? exerciseWeightHistory(sessions, selectedExercise)
-    : [];
+  const weightHistory = selectedKey ? exerciseWeightHistory(sessions, selectedKey) : [];
 
   return (
     <div className="flex flex-col gap-4">
@@ -60,25 +58,22 @@ export function AnalyticsView({ sessions }: { sessions: WorkoutSession[] }) {
         </CardContent>
       </Card>
 
-      {loggedExerciseIds.length > 0 && (
+      {loggedVariantKeys.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Gewichtsprogressie</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <select
-              value={selectedExercise}
-              onChange={(e) => setSelectedExercise(e.target.value)}
+              value={selectedKey}
+              onChange={(e) => setSelectedKey(e.target.value)}
               className="h-9 rounded-md border bg-background px-2 text-sm"
             >
-              {loggedExerciseIds.map((id) => {
-                const def = getExerciseDef(id);
-                return (
-                  <option key={id} value={id}>
-                    {def?.name ?? id}
-                  </option>
-                );
-              })}
+              {loggedVariantKeys.map((key) => (
+                <option key={key} value={key}>
+                  {variantKeyToLabel(key)}
+                </option>
+              ))}
             </select>
             <WeightLineChart points={weightHistory} />
           </CardContent>

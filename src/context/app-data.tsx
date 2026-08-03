@@ -16,6 +16,7 @@ import {
   loadData,
   saveData,
 } from "@/lib/storage";
+import { exerciseVariantKey, isUsingAlternative } from "@/lib/workout-logic";
 
 interface AppDataContextValue {
   data: AppData | null;
@@ -117,7 +118,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
           .map((s) => s.weight)
           .filter((w): w is number => typeof w === "number" && w > 0);
         if (weights.length > 0) {
-          lastUsedWeights[exercise.exerciseId] = weights[weights.length - 1];
+          const key = exerciseVariantKey(exercise.exerciseId, isUsingAlternative(exercise));
+          lastUsedWeights[key] = weights[weights.length - 1];
         }
       }
       const next: AppData = {

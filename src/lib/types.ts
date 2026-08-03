@@ -61,6 +61,7 @@ export interface ExerciseLog {
   unit: "reps" | "seconds";
   perSide?: boolean;
   bodyweight?: boolean;
+  usingAlternative?: boolean;
   repsMin: number;
   repsMax: number;
   sets: SetLog[];

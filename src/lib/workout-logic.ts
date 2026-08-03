@@ -12,6 +12,16 @@ export function workoutLabel(templateId: WorkoutId): string {
   return `Workout ${templateId}`;
 }
 
+export function isUsingAlternative(ex: ExerciseLog): boolean {
+  if (ex.usingAlternative !== undefined) return ex.usingAlternative;
+  const def = getExerciseDef(ex.exerciseId);
+  return def ? ex.name === def.alternative : false;
+}
+
+export function exerciseVariantKey(exerciseId: string, usingAlternative: boolean): string {
+  return usingAlternative ? `${exerciseId}::alt` : exerciseId;
+}
+
 export function getNextWorkoutId(sessions: WorkoutSession[]): WorkoutId {
   if (sessions.length === 0) return "A";
   const last = [...sessions].sort((a, b) =>
@@ -27,13 +37,15 @@ export function buildSessionFromTemplate(
 ): WorkoutSession {
   const template = getTemplate(profileId, templateId);
   const exercises: ExerciseLog[] = template.exercises.map((def) => {
-    const previousWeight = settings.lastUsedWeights[def.id] ?? def.startWeight ?? null;
+    const previousWeight =
+      settings.lastUsedWeights[exerciseVariantKey(def.id, false)] ?? def.startWeight ?? null;
     return {
       exerciseId: def.id,
       name: def.name,
       unit: def.unit,
       perSide: def.perSide,
       bodyweight: def.bodyweight,
+      usingAlternative: false,
       repsMin: def.repsMin,
       repsMax: def.repsMax,
       sets: Array.from({ length: def.defaultSets }, (_, i) => ({

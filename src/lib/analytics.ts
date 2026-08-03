@@ -1,4 +1,6 @@
+import { getExerciseDef } from "./program";
 import { WorkoutSession } from "./types";
+import { exerciseVariantKey, isUsingAlternative } from "./workout-logic";
 
 export interface WeekCount {
   weekStart: string;
@@ -68,12 +70,14 @@ export interface WeightPoint {
 
 export function exerciseWeightHistory(
   sessions: WorkoutSession[],
-  exerciseId: string,
+  variantKey: string,
 ): WeightPoint[] {
   const sorted = [...sessions].sort((a, b) => (a.dateStart < b.dateStart ? -1 : 1));
   const points: WeightPoint[] = [];
   for (const s of sorted) {
-    const ex = s.exercises.find((e) => e.exerciseId === exerciseId);
+    const ex = s.exercises.find(
+      (e) => exerciseVariantKey(e.exerciseId, isUsingAlternative(e)) === variantKey,
+    );
     if (!ex) continue;
     const weights = ex.sets
       .map((set) => set.weight)
@@ -84,14 +88,21 @@ export function exerciseWeightHistory(
   return points;
 }
 
-export function listLoggedExerciseIds(sessions: WorkoutSession[]): string[] {
-  const ids = new Set<string>();
+export function listLoggedVariantKeys(sessions: WorkoutSession[]): string[] {
+  const keys = new Set<string>();
   for (const s of sessions) {
     for (const ex of s.exercises) {
       if (ex.sets.some((set) => typeof set.weight === "number" && set.weight > 0)) {
-        ids.add(ex.exerciseId);
+        keys.add(exerciseVariantKey(ex.exerciseId, isUsingAlternative(ex)));
       }
     }
   }
-  return Array.from(ids);
+  return Array.from(keys);
+}
+
+export function variantKeyToLabel(key: string): string {
+  const [exerciseId, variant] = key.split("::");
+  const def = getExerciseDef(exerciseId);
+  if (!def) return key;
+  return variant === "alt" ? def.alternative : def.name;
 }

@@ -15,6 +15,29 @@ export function defaultSettings(): Settings {
   };
 }
 
+// Eenmalige migratie: sommige oefeningen waren eerder alleen bekend als
+// "alternatief" van een andere oefening (bv. Leg press was het alternatief
+// van Goblet squat, zie exerciseVariantKey) en zijn nu een eigen hoofdoefening
+// met een eigen id. Zolang er nog geen gewicht bekend is onder de nieuwe id,
+// hergebruiken we het gewicht dat destijds onder de oude alternatief-key
+// werd gelogd, zodat de progressie niet als "nieuw" begint.
+const LEGACY_ALT_WEIGHT_MIGRATIONS: Record<string, string> = {
+  "a-goblet-squat::alt": "b-leg-press", // Tom: Leg press
+  "ayse-a-goblet-squat::alt": "ayse-a-leg-press", // Ayse: Leg press
+};
+
+function migrateLegacyAltWeights(
+  lastUsedWeights: Record<string, number>,
+): Record<string, number> {
+  const result = { ...lastUsedWeights };
+  for (const [oldKey, newId] of Object.entries(LEGACY_ALT_WEIGHT_MIGRATIONS)) {
+    if (result[oldKey] !== undefined && result[newId] === undefined) {
+      result[newId] = result[oldKey];
+    }
+  }
+  return result;
+}
+
 function defaultData(): AppData {
   return {
     version: DATA_VERSION,
@@ -31,9 +54,13 @@ export function loadData(): AppData {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultData();
     const parsed = JSON.parse(raw) as Partial<AppData>;
+    const settings = { ...defaultSettings(), ...parsed.settings };
     return {
       version: DATA_VERSION,
-      settings: { ...defaultSettings(), ...parsed.settings },
+      settings: {
+        ...settings,
+        lastUsedWeights: migrateLegacyAltWeights(settings.lastUsedWeights),
+      },
       sessions: parsed.sessions ?? [],
       activeSession: parsed.activeSession ?? null,
       mealLogs: parsed.mealLogs ?? [],
@@ -67,9 +94,13 @@ export function exportDataToFile(data: AppData) {
 export async function importDataFromFile(file: File): Promise<AppData> {
   const text = await file.text();
   const parsed = JSON.parse(text) as Partial<AppData>;
+  const settings = { ...defaultSettings(), ...parsed.settings };
   const merged: AppData = {
     version: DATA_VERSION,
-    settings: { ...defaultSettings(), ...parsed.settings },
+    settings: {
+      ...settings,
+      lastUsedWeights: migrateLegacyAltWeights(settings.lastUsedWeights),
+    },
     sessions: parsed.sessions ?? [],
     activeSession: parsed.activeSession ?? null,
     mealLogs: parsed.mealLogs ?? [],

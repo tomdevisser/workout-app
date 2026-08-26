@@ -11,7 +11,6 @@ import { Label } from "@/components/ui/label";
 import { Download, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DailyGoals, ProfileId } from "@/lib/types";
-import { getReviewStatus } from "@/lib/workout-logic";
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
@@ -44,8 +43,6 @@ export default function SettingsPage() {
     if (!value) return;
     updateSettings({ programStartDate: value });
   }
-
-  const review = getReviewStatus(settings);
 
   function handleGoalChange(field: keyof DailyGoals, value: string) {
     const current = goals ?? { calories: 0, protein: 0, carbs: 0, fat: 0 };
@@ -122,14 +119,6 @@ export default function SettingsPage() {
               onChange={(e) => handleProgramStartDateChange(e.target.value)}
             />
           </div>
-          <p className="text-xs text-muted-foreground">
-            Schema-review over 6 weken, op{" "}
-            {review.reviewDate.toLocaleDateString("nl-NL", {
-              day: "numeric",
-              month: "long",
-            })}
-            .
-          </p>
         </CardContent>
       </Card>
 

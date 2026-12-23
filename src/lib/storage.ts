@@ -21,16 +21,22 @@ export function defaultSettings(): Settings {
 // met een eigen id. Zolang er nog geen gewicht bekend is onder de nieuwe id,
 // hergebruiken we het gewicht dat destijds onder de oude alternatief-key
 // werd gelogd, zodat de progressie niet als "nieuw" begint.
-const LEGACY_ALT_WEIGHT_MIGRATIONS: Record<string, string> = {
+// Omgekeerd geldt hetzelfde voor hoofdoefeningen die nu een alternatief zijn.
+const LEGACY_WEIGHT_MIGRATIONS: Record<string, string> = {
   "a-goblet-squat::alt": "b-leg-press", // Tom: Leg press
   "ayse-a-goblet-squat::alt": "ayse-a-leg-press", // Ayse: Leg press
+  "ayse-a-leg-press::alt": "ayse-a-goblet-squat", // Ayse: Goblet squat
+  // Tom: hoofdoefeningen uit het vorige schema die nu het alternatief zijn.
+  "a-goblet-squat": "b-leg-press::alt", // Goblet squat
+  "b-tricep-extension": "a-overhead-tricep-extension::alt", // Cable tricep pushdown
+  "b-bicep-curl": "b-incline-curl::alt", // Cable curl
 };
 
-function migrateLegacyAltWeights(
+function migrateLegacyWeights(
   lastUsedWeights: Record<string, number>,
 ): Record<string, number> {
   const result = { ...lastUsedWeights };
-  for (const [oldKey, newId] of Object.entries(LEGACY_ALT_WEIGHT_MIGRATIONS)) {
+  for (const [oldKey, newId] of Object.entries(LEGACY_WEIGHT_MIGRATIONS)) {
     if (result[oldKey] !== undefined && result[newId] === undefined) {
       result[newId] = result[oldKey];
     }
@@ -59,7 +65,7 @@ export function loadData(): AppData {
       version: DATA_VERSION,
       settings: {
         ...settings,
-        lastUsedWeights: migrateLegacyAltWeights(settings.lastUsedWeights),
+        lastUsedWeights: migrateLegacyWeights(settings.lastUsedWeights),
       },
       sessions: parsed.sessions ?? [],
       activeSession: parsed.activeSession ?? null,
@@ -99,7 +105,7 @@ export async function importDataFromFile(file: File): Promise<AppData> {
     version: DATA_VERSION,
     settings: {
       ...settings,
-      lastUsedWeights: migrateLegacyAltWeights(settings.lastUsedWeights),
+      lastUsedWeights: migrateLegacyWeights(settings.lastUsedWeights),
     },
     sessions: parsed.sessions ?? [],
     activeSession: parsed.activeSession ?? null,

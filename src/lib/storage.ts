@@ -51,6 +51,8 @@ function defaultData(): AppData {
     sessions: [],
     activeSession: null,
     mealLogs: [],
+    stretchSessions: [],
+    activeStretchSession: null,
   };
 }
 
@@ -70,6 +72,8 @@ export function loadData(): AppData {
       sessions: parsed.sessions ?? [],
       activeSession: parsed.activeSession ?? null,
       mealLogs: parsed.mealLogs ?? [],
+      stretchSessions: parsed.stretchSessions ?? [],
+      activeStretchSession: parsed.activeStretchSession ?? null,
     };
   } catch (err) {
     console.error("Kon opgeslagen data niet lezen, val terug op standaard.", err);
@@ -110,6 +114,8 @@ export async function importDataFromFile(file: File): Promise<AppData> {
     sessions: parsed.sessions ?? [],
     activeSession: parsed.activeSession ?? null,
     mealLogs: parsed.mealLogs ?? [],
+    stretchSessions: parsed.stretchSessions ?? [],
+    activeStretchSession: parsed.activeStretchSession ?? null,
   };
   saveData(merged);
   return merged;

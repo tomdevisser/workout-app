@@ -8,7 +8,7 @@ import {
   useEffect,
   useState,
 } from "react";
-import { AppData, MealLog, Settings, WorkoutSession } from "@/lib/types";
+import { AppData, MealLog, Settings, StretchSession, WorkoutSession } from "@/lib/types";
 import {
   exportDataToFile,
   genId,
@@ -26,6 +26,8 @@ interface AppDataContextValue {
   updateActiveSession: (session: WorkoutSession) => void;
   discardActiveSession: () => void;
   finishActiveSession: () => void;
+  setActiveStretchSession: (session: StretchSession | null) => void;
+  finishStretchSession: () => void;
   addMeal: (meal: MealLog) => void;
   deleteMeal: (mealId: string) => void;
   exportData: () => void;
@@ -133,6 +135,29 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const setActiveStretchSession = useCallback((session: StretchSession | null) => {
+    setData((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, activeStretchSession: session };
+      saveData(next);
+      return next;
+    });
+  }, []);
+
+  const finishStretchSession = useCallback(() => {
+    setData((prev) => {
+      if (!prev || !prev.activeStretchSession) return prev;
+      const finished = { ...prev.activeStretchSession, dateEnd: new Date().toISOString() };
+      const next = {
+        ...prev,
+        stretchSessions: [...prev.stretchSessions, finished],
+        activeStretchSession: null,
+      };
+      saveData(next);
+      return next;
+    });
+  }, []);
+
   const addMeal = useCallback((meal: MealLog) => {
     setData((prev) => {
       if (!prev) return prev;
@@ -168,6 +193,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     fresh.sessions = [];
     fresh.mealLogs = [];
     fresh.activeSession = null;
+    fresh.stretchSessions = [];
+    fresh.activeStretchSession = null;
     persist(fresh);
   }, [persist]);
 
@@ -181,6 +208,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         updateActiveSession,
         discardActiveSession,
         finishActiveSession,
+        setActiveStretchSession,
+        finishStretchSession,
         addMeal,
         deleteMeal,
         exportData,

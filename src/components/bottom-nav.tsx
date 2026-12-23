@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { History, House, Settings, Trophy, UtensilsCrossed } from "lucide-react";
+import { History, House, PersonStanding, Settings, UtensilsCrossed } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/", label: "Vandaag", icon: House },
-  { href: "/achievements", label: "Prestaties", icon: Trophy },
+  { href: "/stretches", label: "Stretches", icon: PersonStanding },
   { href: "/history", label: "Historie", icon: History },
   { href: "/nutrition", label: "Voeding", icon: UtensilsCrossed },
   { href: "/settings", label: "Instellingen", icon: Settings },

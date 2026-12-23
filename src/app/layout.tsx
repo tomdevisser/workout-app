@@ -1,30 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader, Quicksand } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AppDataProvider } from "@/context/app-data";
 import { BottomNav } from "@/components/bottom-nav";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 
-const geistSans = Geist({
+// Lettertypen staan in het project, zodat de build niet afhangt van Google Fonts.
+const geistSans = localFont({
+  src: "./fonts/geist.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const quicksand = Quicksand({
+const quicksand = localFont({
+  src: "./fonts/quicksand.woff2",
   variable: "--font-quicksand",
-  weight: ["500", "600", "700"],
-  subsets: ["latin"],
+  weight: "300 700",
 });
 
-const newsreader = Newsreader({
+const newsreader = localFont({
+  src: "./fonts/newsreader.woff2",
   variable: "--font-newsreader",
-  weight: ["500", "600", "700"],
-  subsets: ["latin"],
+  weight: "200 800",
+  adjustFontFallback: "Times New Roman",
 });
 
 const NO_FLASH_THEME_SCRIPT = `(function(){try{var raw=localStorage.getItem('workout-app-data');var s=raw&&JSON.parse(raw).settings;var p=s&&s.profile;document.documentElement.dataset.theme=p==='ayse'?'ayse':'tom';}catch(e){document.documentElement.dataset.theme='tom';}})();`;

@@ -8,11 +8,11 @@ import {
   completedSetsCount,
   getNextWorkoutId,
   getReviewStatus,
-  repsRangeLabel,
 } from "@/lib/workout-logic";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { TemplateSummary } from "@/components/template-summary";
 import { WorkoutId } from "@/lib/types";
 import { getQuoteForDate } from "@/lib/quotes";
 import Link from "next/link";
@@ -137,17 +137,7 @@ export default function HomePage() {
             <CardTitle>Volgende workout: {nextTemplate.name}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
-            <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-              {nextTemplate.exercises.map((ex) => (
-                <li key={ex.id} className="flex justify-between">
-                  <span>{ex.name}</span>
-                  <span className="tabular-nums">
-                    {ex.defaultSets}x{repsRangeLabel(ex.repsMin, ex.repsMax)}
-                    {ex.unit === "seconds" ? "s" : ""}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <TemplateSummary template={nextTemplate} />
             <Button size="lg" onClick={() => handleStart(nextId)}>
               Start {nextTemplate.name}
             </Button>

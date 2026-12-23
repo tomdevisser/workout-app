@@ -17,7 +17,9 @@ export type ExerciseCategory =
   | "hip-isolation"
   | "leg-extension"
   | "hip-thrust"
-  | "chest-fly";
+  | "chest-fly"
+  | "leg-curl"
+  | "cardio";
 
 export interface ExerciseDef {
   id: string;
@@ -36,10 +38,18 @@ export interface ExerciseDef {
   gif?: string;
 }
 
+export interface CardioTarget {
+  name: string;
+  target: string;
+}
+
 export interface WorkoutTemplate {
   id: WorkoutId;
   name: string;
+  warmup?: string;
   exercises: ExerciseDef[];
+  // Afsluitende cardio; wordt gelogd via de cardio-kaart (WorkoutSession.cardio).
+  cardio?: CardioTarget;
 }
 
 export interface Profile {

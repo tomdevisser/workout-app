@@ -100,9 +100,15 @@ export function listLoggedVariantKeys(sessions: WorkoutSession[]): string[] {
   return Array.from(keys);
 }
 
-export function variantKeyToLabel(key: string): string {
+export function variantKeyToLabel(key: string, sessions: WorkoutSession[]): string {
   const [exerciseId, variant] = key.split("::");
   const def = getExerciseDef(exerciseId);
-  if (!def) return key;
+  if (!def) {
+    // Oefening zit niet meer in het schema: gebruik de naam uit de historie.
+    const logged = sessions
+      .flatMap((s) => s.exercises)
+      .find((ex) => exerciseVariantKey(ex.exerciseId, isUsingAlternative(ex)) === key);
+    return logged?.name ?? key;
+  }
   return variant === "alt" ? def.alternative : def.name;
 }

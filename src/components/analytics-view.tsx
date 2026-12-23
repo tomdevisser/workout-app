@@ -71,7 +71,7 @@ export function AnalyticsView({ sessions }: { sessions: WorkoutSession[] }) {
             >
               {loggedVariantKeys.map((key) => (
                 <option key={key} value={key}>
-                  {variantKeyToLabel(key)}
+                  {variantKeyToLabel(key, sessions)}
                 </option>
               ))}
             </select>

@@ -26,11 +26,13 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
+import { TemplateSummary } from "@/components/template-summary";
 import { RestTimer } from "@/components/rest-timer";
 import { ExerciseIllustration } from "@/components/exercise-illustration";
 import {
   Check,
   Film,
+  Flame,
   Footprints,
   Lightbulb,
   Minus,
@@ -58,7 +60,7 @@ function StartPicker() {
     <div className="flex flex-col gap-4 pt-2">
       <h1 className="font-heading text-2xl font-bold">Workout starten</h1>
       <p className="text-sm text-muted-foreground">
-        Aanbevolen: Workout {nextId} (op basis van je laatste sessie).
+        Aanbevolen: {getTemplate(profileId, nextId).name} (op basis van je laatste sessie).
       </p>
       <div className="flex flex-col gap-3">
         {templates.map((template) => (
@@ -67,17 +69,7 @@ function StartPicker() {
               <CardTitle>{template.name}</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
-              <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-                {template.exercises.map((ex) => (
-                  <li key={ex.id} className="flex justify-between">
-                    <span>{ex.name}</span>
-                    <span className="tabular-nums">
-                      {ex.defaultSets}x{repsRangeLabel(ex.repsMin, ex.repsMax)}
-                      {ex.unit === "seconds" ? "s" : ""}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <TemplateSummary template={template} />
               <Button onClick={() => handleStart(template.id)}>
                 Start {template.name}
               </Button>
@@ -113,6 +105,7 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
   const settings = data!.settings;
   const { done, total } = completedSetsCount(session);
   const profileId = session.profileId ?? settings.profile;
+  const template = getTemplate(profileId, session.templateId);
 
   function patchExercise(exerciseId: string, updater: (ex: ExerciseLog) => ExerciseLog) {
     const next: WorkoutSession = {
@@ -232,13 +225,20 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
     <div className="flex flex-col gap-4 pb-4">
       <div className="sticky top-0 z-10 -mx-4 bg-background/95 px-4 pb-2 pt-2 backdrop-blur">
         <div className="flex items-center justify-between">
-          <h1 className="font-heading text-xl font-bold">{getTemplate(profileId, session.templateId).name}</h1>
+          <h1 className="font-heading text-xl font-bold">{template.name}</h1>
           <span className="text-xs text-muted-foreground">
             {done}/{total} sets
           </span>
         </div>
         <Progress value={total ? (done / total) * 100 : 0} className="mt-2" />
       </div>
+
+      {template.warmup && (
+        <p className="flex items-start gap-1.5 rounded-xl bg-muted px-3.5 py-3 text-sm text-muted-foreground">
+          <Flame className="mt-0.5 size-4 shrink-0 text-primary" />
+          Warming-up: {template.warmup}
+        </p>
+      )}
 
       {session.exercises.map((ex) => {
         const def = getExerciseDef(ex.exerciseId);
@@ -393,6 +393,11 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
           <CardTitle className="flex items-center gap-2 text-base">
             <Footprints className="size-4 text-primary" /> Cardio (loopband)
           </CardTitle>
+          {template.cardio && (
+            <p className="text-xs text-muted-foreground">
+              Doel: {template.cardio.name.toLowerCase()}, {template.cardio.target}
+            </p>
+          )}
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           {session.cardio ? (

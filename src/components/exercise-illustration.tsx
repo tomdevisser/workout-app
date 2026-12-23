@@ -198,6 +198,32 @@ const illustrations: Record<ExerciseCategory, React.ReactNode> = {
       <path d="M20 82 L34 82" />
     </Figure>
   ),
+  "leg-curl": (
+    <Figure>
+      <circle cx="30" cy="20" r="8" fill="currentColor" stroke="none" />
+      <path d="M30 28 L34 56" />
+      <path d="M31 36 L46 48" />
+      <path d="M34 56 L66 56" />
+      <path d="M66 56 L54 80" />
+      <path d="M54 80 L62 84" />
+      <path d="M22 34 L26 66" />
+      <path d="M26 66 L46 66" />
+    </Figure>
+  ),
+  cardio: (
+    <Figure>
+      <circle cx="58" cy="16" r="8" fill="currentColor" stroke="none" />
+      <path d="M54 26 L46 52" />
+      <path d="M52 32 L34 38" />
+      <path d="M34 38 L28 50" />
+      <path d="M52 32 L66 44" />
+      <path d="M66 44 L78 38" />
+      <path d="M46 52 L62 66" />
+      <path d="M62 66 L58 88" />
+      <path d="M46 52 L36 70" />
+      <path d="M36 70 L18 72" />
+    </Figure>
+  ),
 };
 
 export function ExerciseIllustration({

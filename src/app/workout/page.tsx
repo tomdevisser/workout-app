@@ -28,6 +28,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { TemplateSummary } from "@/components/template-summary";
 import { RestTimer } from "@/components/rest-timer";
+import { TogetherBadge } from "@/components/together-badge";
 import { ExerciseIllustration } from "@/components/exercise-illustration";
 import {
   Check,
@@ -81,10 +82,11 @@ function StartPicker() {
   );
 }
 
-function targetLabel(ex: ExerciseLog) {
+function targetLabel(ex: ExerciseLog, def?: ExerciseDef) {
   const range = repsRangeLabel(ex.repsMin, ex.repsMax);
   const unit = ex.unit === "seconds" ? "sec" : "reps";
-  return `${ex.sets.length} x ${range} ${unit}${ex.perSide ? " /been" : ""}`;
+  const side = def?.category === "core" ? "kant" : "been";
+  return `${ex.sets.length} x ${range} ${unit}${ex.perSide ? ` /${side}` : ""}`;
 }
 
 function ActiveWorkout({ session }: { session: WorkoutSession }) {
@@ -142,10 +144,14 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
     const nextAlternative = !wasAlternative;
     const prefillWeight =
       settings.lastUsedWeights[exerciseVariantKey(def.id, nextAlternative)] ?? null;
+    const target = nextAlternative && def.alternativeTarget ? def.alternativeTarget : def;
     patchExercise(ex.exerciseId, (e) => ({
       ...e,
       name: nextAlternative ? def.alternative : def.name,
       usingAlternative: nextAlternative,
+      unit: target.unit,
+      repsMin: target.repsMin,
+      repsMax: target.repsMax,
       sets:
         e.unit === "seconds" || e.bodyweight
           ? e.sets
@@ -252,7 +258,8 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
                 {def && <ExerciseIllustration category={def.category} />}
                 <div className="flex flex-col gap-0.5">
                   <CardTitle className="text-base">{ex.name}</CardTitle>
-                  <p className="text-xs text-muted-foreground">Doel: {targetLabel(ex)}</p>
+                  <p className="text-xs text-muted-foreground">Doel: {targetLabel(ex, def)}</p>
+                  {def?.together && <TogetherBadge />}
                 </div>
               </div>
               {def && (

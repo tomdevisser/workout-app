@@ -25,6 +25,7 @@ export function defaultSettings(): Settings {
 const LEGACY_WEIGHT_MIGRATIONS: Record<string, string> = {
   "a-goblet-squat::alt": "b-leg-press", // Tom: Leg press
   "ayse-a-goblet-squat::alt": "ayse-a-leg-press", // Ayse: Leg press
+  "ayse-a-leg-press::alt": "ayse-a-goblet-squat", // Ayse: Goblet squat
   // Tom: hoofdoefeningen uit het vorige schema die nu het alternatief zijn.
   "a-goblet-squat": "b-leg-press::alt", // Goblet squat
   "b-tricep-extension": "a-overhead-tricep-extension::alt", // Cable tricep pushdown

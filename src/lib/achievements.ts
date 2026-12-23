@@ -38,7 +38,9 @@ export function maxPlankSeconds(sessions: WorkoutSession[]): number {
   let max = 0;
   for (const s of sessions) {
     for (const ex of s.exercises) {
-      if (!PLANK_EXERCISE_IDS.has(ex.exerciseId)) continue;
+      const isPlank =
+        PLANK_EXERCISE_IDS.has(ex.exerciseId) || (ex.name === "Plank" && ex.unit === "seconds");
+      if (!isPlank) continue;
       for (const set of ex.sets) {
         if (set.completed && set.reps && set.reps > max) max = set.reps;
       }

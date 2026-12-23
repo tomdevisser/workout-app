@@ -25,6 +25,8 @@ export interface ExerciseDef {
   id: string;
   name: string;
   alternative: string;
+  // Alleen nodig als het alternatief een ander doel heeft (bv. seconden i.p.v. reps).
+  alternativeTarget?: Pick<ExerciseLog, "unit" | "repsMin" | "repsMax">;
   defaultSets: number;
   repsMin: number;
   repsMax: number;
@@ -32,6 +34,8 @@ export interface ExerciseDef {
   restSeconds: number;
   perSide?: boolean;
   bodyweight?: boolean;
+  // Oefening die Tom en Ayse op dezelfde dag samen doen.
+  together?: boolean;
   startWeight?: number;
   category: ExerciseCategory;
   tip: string;

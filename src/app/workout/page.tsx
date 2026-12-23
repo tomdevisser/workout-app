@@ -17,12 +17,7 @@ import {
 import { ExerciseDef, ExerciseLog, SetLog, WorkoutId, WorkoutSession } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { GifDialog, ViewingGif } from "@/components/gif-dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
@@ -95,7 +90,7 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
   const router = useRouter();
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
-  const [viewingGif, setViewingGif] = useState<{ name: string; gif: string } | null>(null);
+  const [viewingGif, setViewingGif] = useState<ViewingGif | null>(null);
   const [timer, setTimer] = useState<{ exerciseName: string; seconds: number; key: number } | null>(
     null,
   );
@@ -538,21 +533,7 @@ function ActiveWorkout({ session }: { session: WorkoutSession }) {
         />
       )}
 
-      <Dialog open={!!viewingGif} onOpenChange={(open) => !open && setViewingGif(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{viewingGif?.name}</DialogTitle>
-          </DialogHeader>
-          {viewingGif && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={viewingGif.gif}
-              alt={`Correcte uitvoering van ${viewingGif.name}`}
-              className="w-full rounded-lg"
-            />
-          )}
-        </DialogContent>
-      </Dialog>
+      <GifDialog viewing={viewingGif} onClose={() => setViewingGif(null)} />
     </div>
   );
 }

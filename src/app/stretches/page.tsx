@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, CircleCheck, Trash2 } from "lucide-react";
+import { Check, CircleCheck, Film, Trash2 } from "lucide-react";
 import { useAppData } from "@/context/app-data";
 import {
   buildStretchSession,
@@ -11,6 +11,7 @@ import {
   STRETCHES,
 } from "@/lib/stretches";
 import { StretchSession } from "@/lib/types";
+import { GifDialog, ViewingGif } from "@/components/gif-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -106,6 +107,7 @@ function StretchStart() {
 function ActiveStretches({ session }: { session: StretchSession }) {
   const { setActiveStretchSession, finishStretchSession } = useAppData();
   const [confirm, setConfirm] = useState<"finish" | "discard" | null>(null);
+  const [viewingGif, setViewingGif] = useState<ViewingGif | null>(null);
   const done = completedStretchCount(session);
   const total = session.stretches.length;
 
@@ -140,26 +142,28 @@ function ActiveStretches({ session }: { session: StretchSession }) {
       {session.stretches.map((log) => {
         const def = getStretchDef(log.stretchId);
         return (
-          <button
+          <Card
             key={log.stretchId}
-            type="button"
-            role="checkbox"
-            aria-checked={log.completed}
-            aria-label={log.name}
-            onClick={() => toggle(log.stretchId)}
-            className="rounded-xl text-left"
+            className={cn(log.completed && "bg-primary/5 ring-primary/60")}
           >
-            <Card className={cn(log.completed && "bg-primary/5 ring-primary/60")}>
-              <CardContent className="flex items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                  <p className="font-heading text-base font-medium">{log.name}</p>
+            <CardContent className="flex flex-col items-start gap-2">
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={log.completed}
+                aria-label={log.name}
+                onClick={() => toggle(log.stretchId)}
+                className="flex w-full items-start justify-between gap-3 text-left"
+              >
+                <span className="flex flex-col gap-1">
+                  <span className="font-heading text-base font-medium">{log.name}</span>
                   {def && (
                     <>
-                      <p className="text-xs font-medium text-primary">{def.target}</p>
-                      <p className="text-sm text-muted-foreground">{def.description}</p>
+                      <span className="text-xs font-medium text-primary">{def.target}</span>
+                      <span className="text-sm text-muted-foreground">{def.description}</span>
                     </>
                   )}
-                </div>
+                </span>
                 <span
                   className={cn(
                     "flex size-9 shrink-0 items-center justify-center rounded-md border transition-colors",
@@ -170,9 +174,19 @@ function ActiveStretches({ session }: { session: StretchSession }) {
                 >
                   <Check className="size-4" />
                 </span>
-              </CardContent>
-            </Card>
-          </button>
+              </button>
+              {def && (
+                <button
+                  type="button"
+                  onClick={() => setViewingGif({ name: def.name, gif: def.gif })}
+                  className="flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs text-muted-foreground"
+                >
+                  <Film className="size-3" />
+                  Uitvoering
+                </button>
+              )}
+            </CardContent>
+          </Card>
         );
       })}
 
@@ -221,6 +235,8 @@ function ActiveStretches({ session }: { session: StretchSession }) {
           </Button>
         )}
       </div>
+
+      <GifDialog viewing={viewingGif} onClose={() => setViewingGif(null)} />
     </div>
   );
 }

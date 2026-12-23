@@ -210,7 +210,7 @@ export default function SettingsPage() {
           {confirmReset ? (
             <div className="flex flex-col gap-2">
               <p className="text-sm">
-                Weet je zeker dat je alle workouts en voedingslogs wilt wissen? Dit kan
+                Weet je zeker dat je alle workouts, stretches en voedingslogs wilt wissen? Dit kan
                 niet ongedaan worden gemaakt.
               </p>
               <div className="flex gap-2">
@@ -228,7 +228,7 @@ export default function SettingsPage() {
             </div>
           ) : (
             <Button variant="ghost" size="sm" onClick={() => setConfirmReset(true)}>
-              Alle workouts &amp; voeding wissen
+              Alle workouts, stretches &amp; voeding wissen
             </Button>
           )}
         </CardContent>

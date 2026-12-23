@@ -98,6 +98,21 @@ export interface WorkoutSession {
   notes?: string;
 }
 
+export interface StretchLog {
+  stretchId: string;
+  // Naam op het moment van loggen, zodat de historie blijft kloppen.
+  name: string;
+  completed: boolean;
+}
+
+export interface StretchSession {
+  id: string;
+  profileId: ProfileId;
+  dateStart: string;
+  dateEnd?: string;
+  stretches: StretchLog[];
+}
+
 export interface DailyGoals {
   calories: number;
   protein: number;
@@ -131,4 +146,6 @@ export interface AppData {
   sessions: WorkoutSession[];
   activeSession: WorkoutSession | null;
   mealLogs: MealLog[];
+  stretchSessions: StretchSession[];
+  activeStretchSession: StretchSession | null;
 }

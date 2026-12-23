@@ -16,7 +16,7 @@ import { TemplateSummary } from "@/components/template-summary";
 import { WorkoutId } from "@/lib/types";
 import { getQuoteForDate } from "@/lib/quotes";
 import Link from "next/link";
-import { CalendarClock, ChevronRight, Quote } from "lucide-react";
+import { CalendarClock, ChevronRight, Quote, Trophy } from "lucide-react";
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("nl-NL", {
@@ -58,15 +58,20 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col gap-4 pb-4">
-      <div className="pt-2">
-        <h1 className="font-heading text-2xl font-bold">Vandaag</h1>
-        <p className="text-sm text-muted-foreground">
-          {new Date().toLocaleDateString("nl-NL", {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-          })}
-        </p>
+      <div className="flex items-start justify-between gap-2 pt-2">
+        <div>
+          <h1 className="font-heading text-2xl font-bold">Vandaag</h1>
+          <p className="text-sm text-muted-foreground">
+            {new Date().toLocaleDateString("nl-NL", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+            })}
+          </p>
+        </div>
+        <Link href="/achievements" className={buttonVariants({ variant: "secondary", size: "sm" })}>
+          <Trophy className="size-4" /> Prestaties
+        </Link>
       </div>
 
       <div className="flex items-start gap-2 rounded-xl bg-muted px-3.5 py-3 text-sm">
